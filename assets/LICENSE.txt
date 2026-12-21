@@ -1,0 +1,27 @@
+Najma 212 Free Use License
+Version 1.0
+
+Original MOROCCO lettering (M, O, R and C) by Fahim Islam.
+Typeface extension and font production by Salah Eddine Lachkar.
+
+You may install and use the Najma 212 font files worldwide, free of charge,
+for personal and commercial projects. You may use them for client work,
+logos, branding, print, merchandise, video, websites and apps. No credit,
+royalty or separate approval is required for these uses.
+
+You may convert text to outlines, edit the resulting artwork, and sell or
+share the finished designs. You may embed the fonts in documents and apps
+and serve them as web fonts for display on your websites. You may make
+private backup copies.
+
+Except for the uses above, you need prior written permission to sell,
+share, redistribute, repackage, modify or rename the font files, or to
+offer a font derived from them. Do not claim the typeface as your own.
+Direct others who need the files to https://github.com/artpumpkin/najma-212.
+
+This license covers Najma 212 font files only. It grants no rights to the
+source code, separate artwork, videos or other project assets. All rights
+outside this grant are reserved. The fonts are provided as is, without
+warranty to the extent permitted by law.
+
+Contact Salah Eddine Lachkar at https://x.com/lachkarme.

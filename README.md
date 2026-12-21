@@ -4,6 +4,8 @@
 
 Explore the four letter sculptures, try Latin and Tifinagh at different weights, inspect glyphs and watch the short film.
 
+Najma 212 is [free for personal and commercial use](assets/LICENSE.txt), including logos. The license applies only to the font files.
+
 ## Local preview
 
 Run `python3 -m http.server 4212 --bind 127.0.0.1` from this folder and open [the preview](http://127.0.0.1:4212/). All fonts and media are local. There is no build step.

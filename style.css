@@ -108,4 +108,4 @@ textarea{max-height:max(380px,55vh);overflow:auto;overscroll-behavior:contain}
 #palette button:hover{transform:scale(1.08)}
 #tester .proof:focus-within{border-color:currentColor}
 @media(max-width:720px){#switches button{width:clamp(26px,8.2vw,40px)}.arrows button{width:40px;height:40px}.arrows{gap:5px}#fig{font-size:0}#fig:after{content:attr(data-counter);font-size:11px}#switches{left:46%}}
-.repos{display:flex;gap:24px}@media(max-width:720px){footer{height:auto;display:grid;grid-template-columns:1fr auto;gap:22px;padding-block:30px;font-size:14px}.repos{grid-column:1/-1;justify-content:space-between}}
+.repos{display:flex;flex-wrap:wrap;gap:12px 24px}@media(max-width:720px){footer{height:auto;display:grid;grid-template-columns:1fr auto;gap:22px;padding-block:30px;font-size:14px}.repos{grid-column:1/-1;justify-content:space-between}}
