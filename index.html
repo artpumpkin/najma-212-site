@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Najma 212 — A Moroccan display typeface</title>
+<meta name="description" content="Try Najma 212, a variable display face for Latin and Tifinagh drawn from the geometry of Morocco’s star.">
+<link rel="canonical" href="https://najma.lachkar.me/">
+<link rel="icon" href="assets/star.svg"><link rel="preload" href="assets/najma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<body id="overview">
+<a href="#tester" class="skip">Skip to type tester</a>
+<header class="wrap">
+<a class="brand" href="#overview"><img src="assets/star.svg" alt="">Najma 212</a>
+<nav id="links"><a href="#overview">Overview</a><a href="#tester">Type tester</a><a href="#glyphs">Glyphs</a><a href="#origins">Origins</a></nav>
+<button class="film pill"><svg width="13" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7L1 13Z"/></svg>Watch film</button>
+<button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button></header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<div class="mono cue">Variable display typeface</div>
+<h1><img src="assets/NAJMA.svg" alt="Najma"><img src="assets/212.svg" alt="212"></h1>
+<p>Drawn from the star on Morocco’s flag.<br>Designed for Latin and Tifinagh.</p>
+<div class="actions"><a class="pill" href="#tester">Try the typeface <span aria-hidden="true">↓</span></a>
+<a class="pdf" href="assets/Najma-212.pdf" download>Specimen PDF <svg width="17" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div>
+</div>
+<figure aria-label="Sculpted letters" tabindex="0">
+<div class="art"><i></i><i></i><i></i><i></i><img id="model" src="assets/M.webp" alt="Layered red sculpture of M" fetchpriority="high"></div>
+<figcaption><span id="fig" class="mono" aria-live="polite">Fig. 01 — M</span><div id="switches"></div><div class="arrows"><button aria-label="Previous letter">←</button><button aria-label="Next letter">→</button></div></figcaption>
+</figure>
+</section>
+<section id="tester"><div class="wrap section">
+<div class="row"><h2>Type tester</h2><button id="reset"><span aria-hidden="true">↺</span> Reset</button></div>
+<div class="controls">
+<label>Weight <output></output><input aria-label="Weight" type="range" min="300" max="700" value="400"></label>
+<label>Size <output></output><input aria-label="Size" type="range" min="24" max="300"></label>
+<label>Tracking <output></output><input aria-label="Tracking" type="range" min="-4" max="20" value="0"></label>
+<div id="palette"><button aria-label="Ink on paper"></button><button aria-label="Paper on red"></button><button aria-label="Paper on ink"></button></div></div>
+<div class="proof"><textarea rows="1" maxlength="180" spellcheck="false" aria-label="Type your own sample" placeholder="Type here"></textarea></div>
+<div class="row samples"><div><button>Atlas</button><button lang="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ</button><button>212</button></div><small>Edit the sample</small></div>
+<div role="status" id="warning"></div></div></section>
+<section id="glyphs" class="section wrap">
+<div class="row"><h2>Glyphs</h2><div id="sets"><button>Uppercase</button><button>Lowercase</button><button>Tifinagh</button><button>Numbers</button></div></div>
+<div class="explore"><div class="detail"><div id="big"></div><div class="row"><span id="code" class="mono"></span><button id="copy" aria-live="polite">Copy glyph</button></div></div><div id="grid"></div></div></section>
+<section id="origins"><div class="section wrap">
+<h2>Origins</h2>
+<div class="stars" role="img" aria-label="The outlines of M, O, R and C traced through the Moroccan star"><img src="assets/star-M.svg" alt=""><img src="assets/star-O.svg" alt=""><img src="assets/star-R.svg" alt=""><img src="assets/star-C.svg" alt=""></div>
+<div class="story"><p>Seven letters spell MOROCCO. Only four shapes do the work.</p>
+<div><p><a href="https://www.linkedin.com/posts/fahim1slam_morocco-logo-activity-7493309074969690112-d2_k">Fahim Islam</a> traced M, O, R and C in the star on Morocco’s flag. I followed those angles through the other 22 letters, then carried them into Tifinagh.</p>
+<p>Salah Eddine Lachkar<br>Typeface extension and motion</p><a href="https://www.behance.net/gallery/260264849/Najma-212-A-Moroccan-Typeface-for-Latin-and-Tifinagh">View project on Behance ↗</a></div></div></div></section>
+</main><footer class="wrap"><div class="repos"><a href="https://github.com/artpumpkin/najma-212">Typeface on GitHub ↗</a><a href="https://github.com/artpumpkin/najma-212-site">Site source ↗</a></div><a href="https://x.com/lachkarme">@lachkarme ↗</a><a href="#overview">Back to top ↑</a></footer>
+<dialog aria-label="Najma 212 film"><button id="close" aria-label="Close film">×</button><video controls playsinline preload="none" src="assets/reveal.mp4" aria-label="The star becomes MOROCCO, followed by the extended alphabet. Instrumental sound design."></video></dialog>
+<script src="chars.js"></script><script src="app.js"></script></body></html>

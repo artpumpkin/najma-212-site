@@ -1,0 +1,81 @@
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const press=(el,b)=>el.setAttribute('aria-pressed',b);
+function buttons(container,list,action){
+ container.replaceChildren();
+ return list.map((item,i)=>{
+  const b=document.createElement('button');
+  b.textContent=item;b.onclick=()=>action(i);container.append(b);return b
+ })
+}
+const nav=$('nav'),menu=$('#menu');
+function toggle(open){menu.setAttribute('aria-expanded',open);nav.classList.toggle('open',open)}
+menu.onclick=()=>{toggle(!nav.classList.contains('open'));if(nav.classList.contains('open'))nav.firstElementChild.focus()};
+document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
+const dialog=$('dialog'),video=$('video');
+$('.film').onclick=()=>{dialog.showModal();video.play().catch(()=>{})};
+$('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onclose=()=>{video.pause();video.currentTime=0};
+const letters=[...'MORC'],model=$('#model'),tabs=buttons($('#switches'),letters,show);
+let pos=0,x;
+function show(i){
+ pos=(i+4)%4;const c=letters[pos];
+ tabs.forEach((b,k)=>press(b,k===pos));
+ $('#fig').textContent='Fig. 0'+(pos+1)+' — '+c;
+ $('#fig').dataset.counter='0'+(pos+1)+' / 04';
+ model.alt='Layered red sculpture of '+c;
+ model.src='assets/'+c+'.webp';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ model.animate([{opacity:.4,transform:'translateY(-1%) scale(.96)'},{opacity:1,transform:'translateY(-3%)'}],{duration:260,easing:'ease-out'})
+}
+$('#fig').dataset.counter='01 / 04';
+press(tabs[0],true);tabs.slice(1).forEach(b=>press(b,false));
+all('.arrows button').forEach((b,i)=>b.onclick=()=>show(pos+2*i-1));
+$('figure').onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}};
+$('.art').onpointerdown=e=>{x=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)};
+$('.art').onpointerup=e=>{if(Math.abs(e.clientX-x)>42)show(pos+Math.sign(x-e.clientX))};
+const box=$('textarea'),ranges=all('input'),colors=all('#palette button'),proof=$('.proof');
+function color(i){
+ colors.forEach((b,k)=>press(b,k===i));
+ proof.style.background=['var(--paper)','var(--red)','var(--ink)'][i];
+ proof.style.color=i===0?'var(--ink)':'var(--paper)'
+}
+colors.forEach((b,i)=>b.onclick=()=>color(i));
+function update(){
+ ranges[1].max=Math.min(300,Math.floor(proof.clientWidth*.72));
+ const [w,s,t]=ranges.map((r,i)=>{r.previousElementSibling.value=r.value+['',' px','%'][i];return +r.value});
+ Object.assign(box.style,{fontSize:s+'px',fontWeight:w,letterSpacing:t/100+'em',height:'auto'});
+ box.style.height=box.scrollHeight+2+'px';
+ const missing=[...new Set([...box.value.normalize()].filter(c=>!coverage.has(c)&&c.trim()))];
+ $('#warning').textContent=missing.length?'Fallback font used for '+missing.join(' '):'';
+}
+function sample(str){
+ box.value=str;box.scrollTop=0;
+ ranges[1].value=Math.min(260,Math.round(proof.clientWidth/(str.length*.82+1)));
+ update()
+}
+function reset(){ranges[0].value=400;ranges[2].value=0;color(2);sample('Atlas')}
+$('#reset').onclick=reset;
+ranges.forEach(r=>r.oninput=update);box.oninput=update;
+box.addEventListener('focus',()=>{if(all('.samples button').some(b=>b.textContent===box.value))requestAnimationFrame(()=>box.select())});
+all('.samples button').forEach(b=>b.onclick=()=>sample(b.textContent));
+reset();document.fonts.ready.then(update);window.addEventListener('resize',update);
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ',groups=[[...alphabet],[...alphabet.toLowerCase()],'ⴰ ⴱ ⴳ ⴳⵯ ⴷ ⴹ ⴻ ⴼ ⴽ ⴽⵯ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ'.split(' '),[...'0123456789']];
+const sets=all('#sets button'),big=$('#big'),copy=$('#copy');
+function group(i){
+ sets.forEach((b,j)=>press(b,i===j));
+ const grid=buttons($('#grid'),groups[i],select);
+ function select(j){
+  grid.forEach((b,k)=>press(b,j===k));
+  big.textContent=groups[i][j];copy.textContent='Copy glyph';
+  $('#code').textContent=[...big.textContent].map(c=>'U+'+c.codePointAt(0).toString(16).padStart(4,'0').toUpperCase()).join(' ')
+ }
+ select(i===0?12:0)
+}
+sets.forEach((b,i)=>b.onclick=()=>group(i));group(0);
+copy.onclick=async()=>{
+ try{await navigator.clipboard.writeText(big.textContent);copy.textContent='Copied ✓'}
+ catch{window.getSelection().selectAllChildren(big);copy.textContent='Selected'}
+ setTimeout(()=>copy.textContent='Copy glyph',1700)
+};
