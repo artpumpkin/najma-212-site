@@ -22,4 +22,4 @@ Run `python3 -m http.server 4212 --bind 127.0.0.1` from this folder and open [th
 
 ## Credits
 
-[Fahim Islam](https://x.com/Fah1m_1slam) created the original MOROCCO lettering. [Salah Eddine Lachkar](https://x.com/lachkarme) extended it into Najma 212 and created the motion piece. [View the project on Behance](https://www.behance.net/gallery/260264849/Najma-212-A-Moroccan-Typeface-for-Latin-and-Tifinagh).
+[Fahim Islam](https://x.com/Fah1m_1slam) created the original MOROCCO lettering. [Salah Eddine Lachkar](https://www.instagram.com/artpumpkin/) extended it into Najma 212 and created the motion piece. [View the project on Behance](https://www.behance.net/gallery/260264849/Najma-212-A-Moroccan-Typeface-for-Latin-and-Tifinagh).
