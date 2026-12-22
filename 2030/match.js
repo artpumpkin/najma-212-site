@@ -37,119 +37,118 @@
   const reset = $('#reset-view'), tip = $('.rotate-tip');
   let initialBall = model.currentSrc || model.src;
   model.addEventListener('load',()=>{if(model.hasAttribute('srcset')) initialBall=model.currentSrc;},{once:true});
-  let index = 0, view = 0, drag = null, pending = 0, motion, ordinal = 0;
+  let index = 0, view = 0, drag = null, pending = 0, motion, displayed = 0, direction = 1;
   const wrap = (n, size) => (n % size + size) % size;
   const normalized = n => index ? Math.max(-14, Math.min(14, n)) : wrap(n+36, 72)-36;
   const frames = new Map();
-  // Keep cached previews and full-size ticket renders on the same revision.
+  // Keep enough pixels for the CSS scale on the jersey and ticket fan.
+  const turnDirectory = () => turn.clientWidth * 1.1 * devicePixelRatio <= 840
+    ? 'media/turn/840/' : 'media/turn/';
+  let directory = turnDirectory();
+  window.addEventListener('resize',()=>{
+    const next=turnDirectory();
+    if (next===directory) return;
+    directory=next;
+    if (view) rotateTo(view);
+  });
   const asset = (key,path) => key==='ticket' ? path+'?fan=2' : path;
   function frameUrl(n, product=index) {
     const item = catalogue[product].key;
     if (!n) return product ? asset(item,'media/'+item+'.webp') : initialBall;
-    const i = index ? n : wrap(n,72);
-    return asset(item,'media/turn/'+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp');
+    const i = product ? n : wrap(n,72);
+    return directory+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp?v=hd1';
   }
-  function frame(n, product=index) {
+  // Bound decoded memory independently of the length of a drag.
+  function frame(n, product=index, priority='high') {
     const path = frameUrl(n,product);
-    if (!frames.has(path)) {
+    let entry = frames.get(path);
+    if (entry) {
+      frames.delete(path);
+      if (priority==='high') entry.img.fetchPriority=priority;
+    } else {
       const img = new Image();
-      img.src = path;
-      frames.set(path,img);
-      // Keep a short working set on mobile. Earlier frames remain in the HTTP cache.
-      if (frames.size > 13) frames.delete(frames.keys().next().value);
+      img.fetchPriority=priority;
+      img.src=path;
+      entry={img,ready:false};
+      entry.loaded=img.decode().then(()=>{ entry.ready=true; },error=>{
+        if (frames.get(path)===entry) frames.delete(path);
+        throw error;
+      });
     }
-    return frames.get(path);
+    frames.set(path,entry);
+    if (frames.size > (innerWidth<=540 ? 7 : 12)) frames.delete(frames.keys().next().value);
+    return entry;
   }
-  // A small contact sheet follows a finger without waiting for the network.
-  // Fetch one detailed render at rest. Never queue an entire drag as separate downloads.
-  const preview = document.createElement('canvas');
-  preview.hidden = true;
-  preview.setAttribute('aria-hidden','true');
-  turn.appendChild(preview);
-  const surface = preview.getContext('2d');
-  const sheets = new Map();
-  let settling, busy = false;
-  function sheet() {
-    const key = catalogue[index].key;
-    if (sheets.has(key)) return;
-    const image = new Image();
-    sheets.set(key,image);
-    image.onload = () => {
-      if (catalogue[index].key===key && view && drag?.moved) showPreview();
-    };
-    image.onerror=()=>sheets.delete(key);
-    image.fetchPriority='low';
-    image.src=asset(key,'media/turn/'+key+(innerWidth<=540?'-mini':'-sheet')+'.webp');
+  // Rebuild the short lookahead on each move. Leave a slot for a new target.
+  const inflight = new Set();
+  let wanted=[];
+  function pump() {
+    while (wanted.length && inflight.size < (wanted[0].path===frameUrl(view) ? 4 : 3)) {
+      const {n,path,product}=wanted.shift();
+      if (inflight.has(path)) continue;
+      const entry=frame(n,product,path===frameUrl(view)?'high':'low');
+      if (entry.ready) continue;
+      inflight.add(path);
+      entry.loaded.then(()=>{
+        if (product!==index || path!==frameUrl(n)) return;
+        // While dragging, allow an intermediate angle only if it advances toward the finger.
+        const delta=a=>index ? a-displayed : normalized(a-displayed);
+        const progress=delta(n)/delta(view);
+        if (n===view || (drag?.moved && progress>0 && progress<1)) show(n,entry);
+      },()=>{
+        if (product===index && path===frameUrl(view) && n===view && n) rotateTo(0);
+      }).finally(()=>{
+        inflight.delete(path);
+        pump();
+      });
+    }
+  }
+  function show(n,entry) {
+    if (displayed===n && model.src===entry.img.src) return;
+    motion?.cancel();
+    model.removeAttribute('srcset');
+    model.removeAttribute('sizes');
+    model.src=entry.img.src;
+    displayed=n;
+  }
+  function prepare(depth) {
+    wanted=[];
+    const offsets=[0];
+    if (!conserve) {
+      for (let i=1;i<=depth;i++) offsets.push(i*direction,-i*direction);
+    }
+    for (const offset of offsets) {
+      const n=normalized(view+offset);
+      if (offset && (n===view || n===displayed)) continue;
+      if (n===displayed && (!n || model.src===new URL(frameUrl(n),document.baseURI).href)) continue;
+      const path=frameUrl(n);
+      const entry=frames.get(path);
+      if (entry?.ready) {
+        if (!offset) show(n,entry);
+      } else if (inflight.has(path)) {
+        if (!offset && entry) entry.img.fetchPriority='high';
+      } else wanted.push({n,path,product:index});
+    }
+    pump();
   }
   function prime() {
     if (conserve || document.hidden || scrollY>innerHeight || location.hash && location.hash!=='#collection') return;
-    sheet();
-    for (const i of [1,2]) frame(0,i).decode().catch(()=>{});
+    for (const i of [1,2]) frame(0,i,'low').loaded.catch(()=>{});
   }
   if (innerWidth<=540) prime();
   else window.addEventListener('load',prime,{once:true});
-  function showPreview() {
-    const image=sheets.get(catalogue[index].key);
-    if (!image?.naturalWidth || !image.complete) return false;
-    motion?.cancel();
-    const side=image.naturalWidth/6;
-    const n=index ? view+14 : wrap(Math.round(view/2),36);
-    if (preview.width!==side) preview.width=preview.height=side;
-    surface.clearRect(0,0,side,side);
-    surface.drawImage(image,n%6*side,Math.floor(n/6)*side,side,side,0,0,side,side);
-    preview.dataset.frame=n;
-    preview.hidden=false;
-    model.style.opacity=0;
-    return true;
-  }
-  function detailed() {
-    if (busy) return;
-    const request=ordinal;
-    const url=frameUrl(view);
-    const img=frame(view);
-    function ready() {
-      busy=false;
-      if (request!==ordinal) {
-        if (!drag?.moved) detailed();
-        return;
-      }
-      model.removeAttribute('srcset');
-      model.src=img.src;
-      model.alt=catalogue[index].description;
-      model.style.opacity='';
-      preview.hidden=true;
-    }
-    if (img.complete && img.naturalWidth) ready();
-    else {
-      busy=true;
-      img.onload=ready;
-      img.onerror=()=>{
-        busy=false;
-        frames.delete(url);
-        if (request!==ordinal) { detailed();return; }
-        if (view) rotateTo(0);
-        else {
-          model.removeAttribute('srcset');
-          model.style.opacity='';
-          preview.hidden=true;
-          model.alt=catalogue[index].description;
-          model.src=asset(catalogue[index].key,'media/'+catalogue[index].key+'.webp');
-        }
-      };
-    }
-  }
+  turn.addEventListener('pointerenter',()=>prepare(1));
   function paint() {
     pending=0;
-    clearTimeout(settling);
     tip.hidden=!!view;
     reset.hidden=!view;
-    const coarse = view && showPreview();
-    if (drag?.moved && coarse) settling=setTimeout(detailed,130);
-    else detailed();
+    prepare(drag ? 2 : 1);
   }
   function rotateTo(n) {
-    ordinal++;
-    view = normalized(n);
+    wanted=[];
+    const next=normalized(n);
+    if (next!==view) direction=Math.sign(index ? next-view : normalized(next-view));
+    view=next;
     turn.setAttribute('aria-valuenow',view);
     turn.setAttribute('aria-valuetext',view ? Math.abs(Math.round(view*(index===2 ? .038*180/Math.PI : index ? 2.64 : 5)))+' degrees '+(view>0?'right':'left') : 'Starting view');
     if (!pending) pending = requestAnimationFrame(paint);
@@ -159,19 +158,19 @@
   async function select(next) {
     const request=++selection;
     target=wrap(next,catalogue.length);
-    const img=frame(0,target);
-    try { await img.decode(); }
+    const {img,loaded}=frame(0,target);
+    try { await loaded; }
     catch {
-      if (request===selection) { frames.delete(frameUrl(0,target)); target=index; }
+      if (request===selection) { target=index; }
       return;
     }
     if (request!==selection) return;
     drag = null;
-    preview.hidden = true;
+    displayed=0;
     index = target;
     model.removeAttribute('srcset');
+    model.removeAttribute('sizes');
     model.src=img.src;
-    model.style.opacity='';
     model.alt=catalogue[index].description;
     const item = catalogue[index];
     $('#idx').textContent = '0'+(index+1);
@@ -182,7 +181,6 @@
     tip.hidden = true;
     reset.hidden = true;
     products.dataset.kind = item.key;
-    if (!conserve) sheet();
     rotateTo(0);
     motion?.cancel();
     if (!reduced.matches) {
@@ -214,7 +212,7 @@
     if (!e.isPrimary || e.button!==0) return;
     turn.setPointerCapture(e.pointerId);
     drag = {id:e.pointerId,x:e.clientX,y:e.clientY,view,moved:false};
-    sheet();
+    prepare(2);
   });
   turn.addEventListener('pointermove',e => {
     if (drag?.id!==e.pointerId) return;

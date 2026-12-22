@@ -339,8 +339,6 @@ h2{letter-spacing:-.061em}
   .hero:after{background:linear-gradient(180deg,#200002,#4c0707 19%,#450004d4 36%,transparent 58%,#16000321 81%,#150202e6)}
   .field{margin-block:-15%}
 }
-.turn canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.products:not([data-kind=ball]) .turn canvas{filter:drop-shadow(0 13px 25px #14000168)}
 #film-failure{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;background:#160706f2;text-align:center}
 #reel-failure{padding-top:14px;font-size:.94rem;color:var(--red)}
 #roof-failure{margin:0;font-size:1rem}
