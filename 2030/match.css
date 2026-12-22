@@ -22,7 +22,7 @@ img,video,canvas{display:block;max-width:100%}
 .btn,.round,.link,.reset,.brand,.down,.eyebrow,nav a,.strip button,.pose{display:inline-flex;align-items:center;justify-content:center;gap:.65em}
 .btn,.round{border-radius:99px;min-height:46px;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
 .btn{font-weight:700;font-size:1rem;letter-spacing:-.025em;padding:0 1.45em;min-height:56px;color:var(--ink);background:var(--paper)}
-.round{width:46px;border:1px solid #fff5df85;font-size:1.1rem}
+.round{width:46px;flex:none;border:1px solid #fff5df85;font-size:1.1rem}
 .btn.outline{background:#23030233;color:var(--paper);border:1px solid #fff5dfa8;min-height:46px;font-size:.9375rem;padding:0 1.36em}
 .btn:active,.round:active{transform:scale(.96)}
 .eyebrow,.counter,.rotate-tip,.pose,.strip figcaption{font:normal .75rem/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase}
@@ -86,7 +86,7 @@ h1 img+img{margin-top:2.65%}
 .pager{display:flex;align-items:center;justify-content:center;gap:clamp(16px,1.9vw,32px)}
 .back svg{transform:rotate(180deg)}
 .selection{display:flex;align-items:center;gap:1.25rem}
-.counter{font-size:.813rem;letter-spacing:0}
+.counter{font-size:.813rem;letter-spacing:0;white-space:nowrap}
 .fraction{opacity:.7}
 .selection strong{font-size:1.095rem;letter-spacing:-.03em;width:6.1em;display:inline-flex;align-items:center;gap:1.2rem;white-space:nowrap}
 .selection strong:before{content:'';width:1px;height:1.1rem;flex:none;background:#fff5df66}
@@ -350,4 +350,24 @@ h2{letter-spacing:-.061em}
   .bill p{font-size:.94rem}
   .play{margin-top:1.75cqh;min-height:44px;font-size:.9rem}
   .object{bottom:8%;width:min(91%,35cqh)}
+}
+/* Phones held sideways: keep the whole pitch on one screen */
+@media(orientation:landscape) and (max-height:500px){
+  .hero{height:max(330px,100svh);--head:58px;--foot:62px}
+  .opening{grid-template-columns:50% 50%;grid-template-rows:100%}
+  .bill{justify-self:start;margin:0 0 0 2%;padding:0;width:92%;text-align:left}
+  .bill .eyebrow{display:none}
+  .bill h1{width:min(78%,66cqh);margin:0 0 2.5cqh}
+  .bill p{font-size:clamp(.8rem,3.8cqh,1rem);margin:0;max-width:24em}
+  .play{margin-top:3cqh;min-height:44px;font-size:.9rem}
+  .products{width:100%;margin:0;align-self:stretch}
+  .object{width:min(90%,61cqh);bottom:8%}
+  .ground{display:flex;justify-content:flex-end}
+  .down{display:none}
+  .pager{width:50%;justify-content:center}
+  .hero:before{background:url(media/pitch.webp) right center/100% 100% no-repeat}
+}
+@media(max-width:375px){
+  .selection,.selection strong{gap:.6rem}
+  .selection strong{font-size:.98rem}
 }

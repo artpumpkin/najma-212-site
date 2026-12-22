@@ -5,7 +5,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px 'Helvetica Neue
 button,a{color:inherit;cursor:pointer;text-decoration:none;font:inherit}
 button{border:0;background:none;padding:0}
 button,a,img{transition:color .2s,background .2s,transform .3s}
-button:hover,a:hover{color:var(--red)}
+@media(hover:hover){button:hover,a:hover{color:var(--red)}}
 :focus-visible{outline:3px solid #2476d9;outline-offset:4px}
 .skip{position:fixed;top:-80px;background:white;padding:12px;z-index:4}.skip:focus{top:5px}
 .wrap{width:min(89%,1470px);margin:auto}
@@ -16,17 +16,17 @@ header{height:88px;border-bottom:1px solid var(--line);position:relative;z-index
 nav{gap:3vw;font-size:15px;font-weight:500}
 nav a:first-child:before,.cue:before{content:"";display:inline-block;background:var(--red);width:7px;height:7px;border-radius:50%;margin:0 9px 2px 0}
 .pill{border-radius:50px;background:var(--ink);color:white;padding:0 22px;gap:10px;height:43px;font-weight:500;font-size:15px}
-.pill:hover{background:var(--red);color:white}
+@media(hover:hover){.pill:hover{background:var(--red);color:white}}
 #menu{display:none}
 .hero{display:grid;grid-template-columns:46% 47%;justify-content:space-between;align-items:center;padding:clamp(56px,5vw,85px) 0}
-.mono{font:12px/1.3 'SFMono-Regular',Consolas,'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}
+.mono{font:12px/1.3 ui-monospace,'SFMono-Regular',Consolas,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
 .cue:before{border-radius:0;width:9px;height:9px;margin:0 12px 0 0}
 h1{margin:2.55vw 0 2vw;line-height:0}
 h1 img{width:100%;display:block}h1 img+img{width:51%;margin-top:.45vw}
 .intro p{font-size:clamp(19px,1.6vw,28px);line-height:1.32;letter-spacing:-.035em;margin:0}
 .actions{gap:30px;margin-top:2.65vw;font-weight:500}
 .actions .pill{background:var(--red);height:54px;font-size:16px;padding:0 24px;gap:19px}
-.actions .pill:hover{background:var(--ink)}.pill span{font-size:23px}
+@media(hover:hover){.actions .pill:hover{background:var(--ink)}}.pill span{font-size:23px}
 .pdf{gap:10px;border-bottom:1px solid;padding:7px 0}
 figure{margin:0;min-width:0}
 .art{position:relative;display:grid;place-items:center;touch-action:pan-y}
@@ -40,8 +40,8 @@ figcaption{margin-top:25px;position:relative}
 #switches button{height:42px;width:39px;font:400 26px Najma;padding-bottom:5px}
 button[aria-pressed=true]{color:var(--red)}
 #switches button[aria-pressed=true]{box-shadow:inset 0 -2px}
-.arrows{gap:9px}.arrows button{border:1px solid #999990;border-radius:50%;width:43px;height:43px;font:23px Arial}
-.arrows button:hover,#grid button:hover{background:var(--ink);color:white}
+.arrows{gap:9px}.arrows button{border:1px solid #999990;border-radius:50%;width:43px;height:43px;display:grid;place-items:center}
+@media(hover:hover){.arrows button:hover,#grid button:hover{background:var(--ink);color:white}}
 .section{padding:72px 0 86px}
 #tester{background:#191917;color:var(--paper)}
 h2{font-size:clamp(48px,5vw,90px);font-weight:500;letter-spacing:-.065em;margin:0;line-height:1.1}
@@ -58,7 +58,7 @@ textarea:focus{outline:1px dashed currentColor;outline-offset:-2px}
 textarea::placeholder{color:inherit;opacity:.55}
 .samples{margin-top:22px}.samples>div,#sets{gap:24px}
 .samples button[lang]{font:24px Najma;padding-bottom:4px}
-#tester button:hover,#warning{color:#ff7966}#warning:not(:empty){margin-top:15px}
+#warning{color:#ff7966}@media(hover:hover){#tester button:hover{color:#ff7966}}#warning:not(:empty){margin-top:15px}
 #sets button,.samples button,#copy,#reset{min-height:44px}
 #sets button[aria-pressed=true]{box-shadow:inset 0 -2px}
 .explore{display:grid;grid-template-columns:33% 1fr;gap:4%;margin-top:48px}
@@ -70,10 +70,10 @@ textarea::placeholder{color:inherit;opacity:.55}
 #origins{background:#bf241c;color:var(--paper)}.stars{display:flex;margin:50px 0}.stars img{width:25%}
 .story{display:grid;grid-template-columns:45% 45%;justify-content:space-between;border-top:1px solid #ffffff88;padding-top:40px;font-size:21px;line-height:1.4;letter-spacing:-.02em}
 .story p{margin:0 0 24px}.story>p{font-size:clamp(36px,3.6vw,64px);line-height:1.05;letter-spacing:-.05em}
-.story a{text-decoration:underline;text-underline-offset:4px}.story a:hover{color:white}
+.story a{text-decoration:underline;text-underline-offset:4px}@media(hover:hover){.story a:hover{color:white}}
 footer{height:96px}
 dialog{border:none;padding:0;background:black;max-width:98vw}
-dialog::backdrop{background:#10100ee8}video{display:block;width:min(94vw,80vh)}#close{position:fixed;right:2vw;top:2vh;color:white;background:#111;border-radius:50%;width:44px;height:44px;font-size:32px;z-index:3}
+dialog::backdrop{background:#10100ee8}video{display:block;width:min(94vw,80vh);aspect-ratio:1}#close{position:fixed;right:2vw;top:2vh;color:white;background:#111;border-radius:50%;width:44px;height:44px;font-size:32px;z-index:3}
 @media(max-width:1000px){
 .wrap{width:92%}.actions{gap:16px}.actions .pill{padding:0 16px;gap:10px;height:48px}.actions .pill,.pdf,nav{font-size:14px}.intro p{font-size:18px}
 #switches button{width:30px}.arrows button{width:38px;height:38px}.mono{font-size:11px}.detail{padding:10px}
@@ -81,7 +81,7 @@ dialog::backdrop{background:#10100ee8}video{display:block;width:min(94vw,80vh)}#
 @media(max-width:800px){
 header{height:68px}.brand{font-size:21px;gap:7px}.brand img{width:30px}
 .film{margin-left:auto;font-size:13px;height:36px;padding:0 14px;gap:6px}
-#menu{display:block;width:38px;font-size:21px;margin-left:8px}
+#menu{display:block;width:44px;height:44px;margin-right:-8px;font-size:21px;margin-left:8px}
 nav{display:none;position:absolute;top:100%;width:100%;background:var(--paper);padding:22px 0;border-bottom:1px solid;justify-content:space-around}
 nav.open{display:flex}
 .hero{grid-template-columns:48% 47%}.actions{gap:12px}
@@ -104,13 +104,13 @@ nav.open{display:flex}
 textarea{max-height:max(380px,55vh);overflow:auto;overscroll-behavior:contain}
 .proof{background:var(--ink)}
 #grid button:focus-visible{z-index:1}
-#tester button:hover{color:#ff9888}
-#palette button:hover{transform:scale(1.08)}
+@media(hover:hover){#tester button:hover{color:#ff9888}#palette button:hover{transform:scale(1.08)}}
 #tester .proof:focus-within{border-color:currentColor}
-@media(max-width:720px){#switches button{width:clamp(26px,8.2vw,40px)}.arrows button{width:40px;height:40px}.arrows{gap:5px}#fig{font-size:0}#fig:after{content:attr(data-counter);font-size:11px}#switches{left:46%}}
+@media(max-width:720px){#switches button{width:clamp(26px,8.2vw,40px)}.arrows button{width:40px;height:40px}.arrows{gap:5px}#fig{font-size:0}#fig:after{content:attr(data-counter);font-size:11px}#switches{position:static;transform:none}}
 .repos{display:flex;flex-wrap:wrap;gap:12px 24px}@media(max-width:720px){footer{height:auto;display:grid;grid-template-columns:1fr auto;gap:22px;padding-block:30px;font-size:14px}.repos{grid-column:1/-1;justify-content:space-between}}
 
 .matchday{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);padding:10px 12px;min-height:44px;background:#a81120;color:#fff5df;font-size:clamp(13px,3.65vw,15px);line-height:1.3}
 .matchday>span{padding-left:clamp(12px,2vw,26px);border-left:1px solid #fff5df80}
 .matchday:hover,.matchday:focus-visible{background:#004433;color:#fff5df}
 .matchday:focus-visible{outline-offset:-4px;outline-color:currentColor}
+@media(min-width:721px) and (max-width:1000px){footer{height:auto;flex-wrap:wrap;gap:16px 24px;padding-block:28px}.repos{width:100%}}
