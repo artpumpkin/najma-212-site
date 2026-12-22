@@ -43,14 +43,14 @@
   const frames = new Map();
   // Keep cached previews and full-size ticket renders on the same revision.
   const asset = (key,path) => key==='ticket' ? path+'?fan=2' : path;
-  function frameUrl(n) {
-    const item = catalogue[index].key;
-    if (!n) return index ? asset(item,'media/'+item+'.webp') : initialBall;
+  function frameUrl(n, product=index) {
+    const item = catalogue[product].key;
+    if (!n) return product ? asset(item,'media/'+item+'.webp') : initialBall;
     const i = index ? n : wrap(n,72);
     return asset(item,'media/turn/'+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp');
   }
-  function frame(n) {
-    const path = frameUrl(n);
+  function frame(n, product=index) {
+    const path = frameUrl(n,product);
     if (!frames.has(path)) {
       const img = new Image();
       img.src = path;
@@ -84,6 +84,7 @@
   function prime() {
     if (conserve || document.hidden || scrollY>innerHeight || location.hash && location.hash!=='#collection') return;
     sheet();
+    for (const i of [1,2]) frame(0,i).decode().catch(()=>{});
   }
   if (innerWidth<=540) prime();
   else window.addEventListener('load',prime,{once:true});
@@ -153,10 +154,25 @@
     turn.setAttribute('aria-valuetext',view ? Math.abs(Math.round(view*(index===2 ? .038*180/Math.PI : index ? 2.64 : 5)))+' degrees '+(view>0?'right':'left') : 'Starting view');
     if (!pending) pending = requestAnimationFrame(paint);
   }
-  function select(next) {
+  // Keep the displayed product and its rotation controls together until the next is ready.
+  let target=0, selection=0;
+  async function select(next) {
+    const request=++selection;
+    target=wrap(next,catalogue.length);
+    const img=frame(0,target);
+    try { await img.decode(); }
+    catch {
+      if (request===selection) { frames.delete(frameUrl(0,target)); target=index; }
+      return;
+    }
+    if (request!==selection) return;
     drag = null;
     preview.hidden = true;
-    index = wrap(next,catalogue.length);
+    index = target;
+    model.removeAttribute('srcset');
+    model.src=img.src;
+    model.style.opacity='';
+    model.alt=catalogue[index].description;
     const item = catalogue[index];
     $('#idx').textContent = '0'+(index+1);
     $('#thing').textContent = item.label;
@@ -174,12 +190,12 @@
         {duration:360,easing:'cubic-bezier(.22,.78,.26,1)'});
     }
   }
-  $('.back').onclick = () => select(index-1);
-  $('.next').onclick = () => select(index+1);
+  $('.back').onclick = () => select(target-1);
+  $('.next').onclick = () => select(target+1);
   $('.pager').addEventListener('keydown',e=>{
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      select(index + (e.key==='ArrowLeft' ? -1 : 1));
+      select(target + (e.key==='ArrowLeft' ? -1 : 1));
     }
   });
   reset.onclick = () => {

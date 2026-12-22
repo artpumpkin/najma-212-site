@@ -18,15 +18,40 @@ $('.film').disabled=false;
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>{video.pause();video.currentTime=0};
-const letters=[...'MORC'],model=$('#model'),tabs=buttons($('#switches'),letters,show);
-let pos=0,x;
-function show(i){
- pos=(i+4)%4;const c=letters[pos];
+const letters=[...'MORC'],tabs=buttons($('#switches'),letters,show);
+let model=$('#model'),pos=0,visible=0,selection=0,x;
+const sculptures=[model];
+function sculpture(i){
+ if(!sculptures[i]){
+  const img=new Image();
+  img.alt='Layered red sculpture of '+letters[i];
+  img.src='assets/'+letters[i]+'.webp';
+  sculptures[i]=img;
+ }
+ return sculptures[i];
+}
+if(!navigator.connection?.saveData) letters.slice(1).forEach((_,k)=>{
+ sculpture(k+1).decode().catch(()=>{});
+});
+async function show(i){
+ const request=++selection;
+ pos=(i+4)%4;
+ if(pos===visible) return;
+ const img=sculpture(pos),c=letters[pos];
+ try { await img.decode(); }
+ catch {
+  if(request===selection){ sculptures[pos]=null;pos=visible; }
+  return;
+ }
+ if(request!==selection) return;
+ model.getAnimations().forEach(a=>a.cancel());
+ model.replaceWith(img);
+ model=img;
+ model.id='model';
+ visible=pos;
  tabs.forEach((b,k)=>press(b,k===pos));
  $('#fig').textContent='Fig. 0'+(pos+1)+' · '+c;
  $('#fig').dataset.counter='0'+(pos+1)+' / 04';
- model.alt='Layered red sculpture of '+c;
- model.src='assets/'+c+'.webp';
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  model.animate([{opacity:.4,transform:'translateY(-1%) scale(.96)'},{opacity:1,transform:'translateY(-3%)'}],{duration:260,easing:'ease-out'})
 }
