@@ -41,11 +41,13 @@
   const wrap = (n, size) => (n % size + size) % size;
   const normalized = n => index ? Math.max(-14, Math.min(14, n)) : wrap(n+36, 72)-36;
   const frames = new Map();
+  // Keep cached previews and full-size ticket renders on the same revision.
+  const asset = (key,path) => key==='ticket' ? path+'?fan=2' : path;
   function frameUrl(n) {
     const item = catalogue[index].key;
-    if (!n) return index ? 'media/'+item+'.webp' : initialBall;
+    if (!n) return index ? asset(item,'media/'+item+'.webp') : initialBall;
     const i = index ? n : wrap(n,72);
-    return 'media/turn/'+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp';
+    return asset(item,'media/turn/'+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp');
   }
   function frame(n) {
     const path = frameUrl(n);
@@ -73,11 +75,11 @@
     const image = new Image();
     sheets.set(key,image);
     image.onload = () => {
-      if (catalogue[index].key===key && drag?.moved) showPreview();
+      if (catalogue[index].key===key && view && drag?.moved) showPreview();
     };
     image.onerror=()=>sheets.delete(key);
     image.fetchPriority='low';
-    image.src='media/turn/'+key+(innerWidth<=540?'-mini':'-sheet')+'.webp';
+    image.src=asset(key,'media/turn/'+key+(innerWidth<=540?'-mini':'-sheet')+'.webp');
   }
   function prime() {
     if (conserve || document.hidden || scrollY>innerHeight || location.hash && location.hash!=='#collection') return;
@@ -88,6 +90,7 @@
   function showPreview() {
     const image=sheets.get(catalogue[index].key);
     if (!image?.naturalWidth || !image.complete) return false;
+    motion?.cancel();
     const side=image.naturalWidth/6;
     const n=index ? view+14 : wrap(Math.round(view/2),36);
     if (preview.width!==side) preview.width=preview.height=side;
@@ -129,7 +132,7 @@
           model.style.opacity='';
           preview.hidden=true;
           model.alt=catalogue[index].description;
-          model.src='media/'+catalogue[index].key+'.webp';
+          model.src=asset(catalogue[index].key,'media/'+catalogue[index].key+'.webp');
         }
       };
     }
@@ -147,11 +150,12 @@
     ordinal++;
     view = normalized(n);
     turn.setAttribute('aria-valuenow',view);
-    turn.setAttribute('aria-valuetext',view ? Math.abs(Math.round(view*(index ? 2.64 : 5)))+' degrees '+(view>0?'right':'left') : 'Starting view');
+    turn.setAttribute('aria-valuetext',view ? Math.abs(Math.round(view*(index===2 ? .038*180/Math.PI : index ? 2.64 : 5)))+' degrees '+(view>0?'right':'left') : 'Starting view');
     if (!pending) pending = requestAnimationFrame(paint);
   }
   function select(next) {
     drag = null;
+    preview.hidden = true;
     index = wrap(next,catalogue.length);
     const item = catalogue[index];
     $('#idx').textContent = '0'+(index+1);

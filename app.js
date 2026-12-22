@@ -13,7 +13,7 @@ menu.onclick=()=>{toggle(!nav.classList.contains('open'));if(nav.classList.conta
 document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
 const dialog=$('dialog'),video=$('video');
-$('.film').onclick=()=>{dialog.showModal();video.play().catch(()=>{})};
+$('.film').onclick=()=>{dialog.showModal();if(video.error)video.load();video.play().catch(()=>{})};
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>{video.pause();video.currentTime=0};
@@ -47,6 +47,7 @@ function update(){
  const [w,s,t]=ranges.map((r,i)=>{r.previousElementSibling.value=r.value+['',' px','%'][i];return +r.value});
  Object.assign(box.style,{fontSize:s+'px',fontWeight:w,letterSpacing:t/100+'em',height:'auto'});
  box.style.height=box.scrollHeight+2+'px';
+ if(typeof coverage==='undefined'){ $('#warning').textContent='Character checking unavailable. Reload to retry.';return }
  const missing=[...new Set([...box.value.normalize()].filter(c=>!coverage.has(c)&&c.trim()))];
  $('#warning').textContent=missing.length?'Fallback font used for '+missing.join(' '):'';
 }
