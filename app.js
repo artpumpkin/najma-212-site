@@ -22,7 +22,7 @@ let pos=0,x;
 function show(i){
  pos=(i+4)%4;const c=letters[pos];
  tabs.forEach((b,k)=>press(b,k===pos));
- $('#fig').textContent='Fig. 0'+(pos+1)+' — '+c;
+ $('#fig').textContent='Fig. 0'+(pos+1)+' · '+c;
  $('#fig').dataset.counter='0'+(pos+1)+' / 04';
  model.alt='Layered red sculpture of '+c;
  model.src='assets/'+c+'.webp';
