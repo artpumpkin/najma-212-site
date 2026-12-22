@@ -14,6 +14,7 @@ document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
 const dialog=$('dialog'),video=$('video');
 $('.film').onclick=()=>{dialog.showModal();if(video.error)video.load();video.play().catch(()=>{})};
+$('.film').disabled=false;
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>{video.pause();video.currentTime=0};

@@ -18,8 +18,8 @@
   <link rel="preload" href="media/pitch.webp" as="image">
   <link rel="preload" href="media/InstrumentSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="match.css">
+  <script src="match.js?v=fan3" defer fetchpriority="high"></script>
   <script src="../chars.js" defer></script>
-  <script src="match.js?v=fan2" defer></script>
   <script src="jersey.js" defer></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
         <div class="eyebrow"><span class="rule"></span>Independent World Cup concept</div>
         <h1><img src="media/morocco.svg" alt="Morocco" width="7435" height="1618"><img src="media/year.svg" alt="2030" width="3523" height="1002"></h1>
         <p>What if the star on Morocco’s flag became the typeface of the World Cup?</p>
-        <button class="btn play" type="button" data-play aria-haspopup="dialog"><svg class="icon"><use href="#play"/></svg>Watch film <span>00:21</span></button>
+        <button class="btn play" type="button" data-play disabled aria-haspopup="dialog"><svg class="icon"><use href="#play"/></svg>Watch film <span>00:21</span></button>
       </div>
       <div class="products" data-kind="ball" role="group" aria-label="Matchday objects" aria-roledescription="carousel">
         <div class="object">
@@ -95,7 +95,7 @@
           <track kind="captions" srclang="en" label="English" src="media/matchday.vtt">
         </video>
         <p id="reel-failure" role="status" hidden>Film unavailable. Try opening it full screen.</p>
-        <figcaption><button type="button" data-play aria-haspopup="dialog">Watch full screen <svg class="icon"><use href="#out"/></svg></button><span>00:21</span></figcaption>
+        <figcaption><button type="button" data-play disabled aria-haspopup="dialog">Watch full screen <svg class="icon"><use href="#out"/></svg></button><span>00:21</span></figcaption>
         <span class="visually" id="summary">Letters emerge from Morocco’s flag and reappear on a football, a number 30 shirt and three tickets. A stadium echoes the O in MOROCCO. A ball hits the net, supporters celebrate and the Najma 212 title appears. Instrumental music and stadium sounds.</span>
       </figure>
     </div>

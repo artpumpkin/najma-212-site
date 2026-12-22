@@ -272,7 +272,10 @@
     loadFilm();
   }
   again.onclick=()=>{loadFilm();$('.close').focus();};
-  document.querySelectorAll('[data-play]').forEach(button=>button.onclick=openFilm);
+  document.querySelectorAll('[data-play]').forEach(button=>{
+    button.onclick=openFilm;
+    button.disabled=false;
+  });
   $('.close').onclick = () => dialog.close();
   dialog.addEventListener('click',e=>{ if (e.target===dialog) dialog.close(); });
   dialog.addEventListener('close',()=>{
