@@ -13,7 +13,11 @@ menu.onclick=()=>{toggle(!nav.classList.contains('open'));if(nav.classList.conta
 document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
 const dialog=$('dialog'),video=$('video');
-$('.film').onclick=()=>{dialog.showModal();if(video.error)video.load();video.play().catch(()=>{})};
+const failure=$('#film-failure');
+function playFilm(){failure.hidden=true;if(video.error)video.load();video.play().catch(()=>{})}
+video.addEventListener('error',()=>{failure.hidden=!dialog.open});
+$('.film').onclick=()=>{dialog.showModal();playFilm()};
+$('#retry-film').onclick=()=>{playFilm();$('#close').focus()};
 $('.film').disabled=false;
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
@@ -25,14 +29,19 @@ function sculpture(i){
  if(!sculptures[i]){
   const img=new Image();
   img.alt='Layered red sculpture of '+letters[i];
-  img.src='assets/'+letters[i]+'.webp';
+  const file='assets/'+letters[i];
+  img.width=img.height=1440;
+  img.sizes=$('#model').sizes;
+  img.srcset=file+'-720.webp?v=111 720w, '+file+'.webp?v=111 1440w';
+  img.src=file+'.webp?v=111';
   sculptures[i]=img;
  }
  return sculptures[i];
 }
-if(!navigator.connection?.saveData) letters.slice(1).forEach((_,k)=>{
+// The other three letters wait until the page itself has loaded.
+if(!navigator.connection?.saveData) window.addEventListener('load',()=>letters.slice(1).forEach((_,k)=>{
  sculpture(k+1).decode().catch(()=>{});
-});
+}),{once:true});
 async function show(i){
  const request=++selection;
  pos=(i+4)%4;
@@ -79,7 +88,7 @@ function update(){
 }
 function sample(str){
  box.value=str;box.scrollTop=0;
- ranges[1].value=Math.min(260,Math.round(proof.clientWidth/(str.length*.82+1)));
+ ranges[1].value=Math.min(260,Math.round(proof.clientWidth/(str.replace(/[\u064B-\u065F\u0670]/g,'').length*.82+1)));
  update()
 }
 function reset(){ranges[0].value=400;ranges[2].value=0;color(2);sample('Atlas')}
@@ -88,7 +97,7 @@ ranges.forEach(r=>r.oninput=update);box.oninput=update;
 box.addEventListener('focus',()=>{if(all('.samples button').some(b=>b.textContent===box.value))requestAnimationFrame(()=>box.select())});
 all('.samples button').forEach(b=>b.onclick=()=>sample(b.textContent));
 reset();document.fonts.ready.then(update);window.addEventListener('resize',update);
-const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ',groups=[[...alphabet],[...alphabet.toLowerCase()],'ⴰ ⴱ ⴳ ⴳⵯ ⴷ ⴹ ⴻ ⴼ ⴽ ⴽⵯ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ'.split(' '),[...'0123456789']];
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ',groups=[[...alphabet],[...alphabet.toLowerCase()],[...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'],[...'ًٌٍَُِّْٰٕٖٓٔٗ'].map(m=>'◌'+m),'ⴰ ⴱ ⴳ ⴳⵯ ⴷ ⴹ ⴻ ⴼ ⴽ ⴽⵯ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ'.split(' '),[...'0123456789'],[...'.,:;!?&@#%*+−×÷=√∞∑∏∫∂∆Ωπ№€$£¥₿₹₺₽←↑→↓↔↕★☆✦۞✓✕♥■□▲▼▶◀◊']];
 const sets=all('#sets button'),big=$('#big'),copy=$('#copy');
 function group(i){
  sets.forEach((b,j)=>press(b,i===j));
@@ -96,13 +105,13 @@ function group(i){
  function select(j){
   grid.forEach((b,k)=>press(b,j===k));
   big.textContent=groups[i][j];copy.textContent='Copy glyph';
-  $('#code').textContent=[...big.textContent].map(c=>'U+'+c.codePointAt(0).toString(16).padStart(4,'0').toUpperCase()).join(' ')
+  $('#code').textContent=[...big.textContent.replace('◌','')].map(c=>'U+'+c.codePointAt(0).toString(16).padStart(4,'0').toUpperCase()).join(' ')
  }
  select(i===0?12:0)
 }
 sets.forEach((b,i)=>b.onclick=()=>group(i));group(0);
 copy.onclick=async()=>{
- try{await navigator.clipboard.writeText(big.textContent);copy.textContent='Copied ✓'}
+ try{await navigator.clipboard.writeText(big.textContent.replace('◌',''));copy.textContent='Copied ✓'}
  catch{window.getSelection().selectAllChildren(big);copy.textContent='Selected'}
  setTimeout(()=>copy.textContent='Copy glyph',1700)
 };

@@ -62,7 +62,7 @@ nav .icon{width:1em;height:1em;stroke-width:2}
 .bill .eyebrow,.kit-intro .eyebrow,.blueprint .eyebrow{color:var(--gold)}
 .bill h1{margin:clamp(18px,3.3cqh,44px) 0 clamp(20px,3.7cqh,45px)}
 h1 img{width:100%;height:auto}
-h1 img+img{margin-top:2.65%}
+h1 img+img{margin-top:4.2%}
 .bill p{max-width:22.5em;text-wrap:balance;font-size:clamp(1.14rem,min(1.58vw,2.57cqh),1.65rem);letter-spacing:-.025em;line-height:1.35}
 .play{margin-top:clamp(22px,4cqh,50px);color:#3d0606;font-size:1.04rem;min-height:clamp(54px,6.7cqh,68px)}
 .play .icon{width:1.06em}
@@ -99,7 +99,9 @@ h1 img+img{margin-top:2.65%}
 .origin{max-width:635px}
 h2{margin-top:clamp(20px,2.2vw,38px)}
 .alphas{display:flex;align-items:center;gap:5%;width:90%;margin:clamp(35px,4vw,64px) 0}
-.alphas img{width:21%;height:auto}
+.star-letter{width:21%;text-align:center}.star-letter svg{display:block;width:100%}.alphas .star{fill:#dbcdb3}.ink{fill:#aa141f}.star-letter small{display:block;margin-top:10px;font-size:.8125rem}
+.origin .alphas{margin-bottom:16px}.origin .star-hint{margin-bottom:clamp(30px,3vw,48px);font-size:.875rem}
+.star{transition:opacity .5s}[aria-pressed=true] .star,.settled>div .star{opacity:.5}.star-letter b{font-weight:inherit}[aria-pressed=false]>small b:last-child,[aria-pressed=true]>small b:first-child,.star-hint span:last-child{display:none}@media(hover:none){.star-hint span:first-child{display:none}.star-hint span:last-child{display:inline}}
 .origin p{max-width:25em}
 .origin p+p{margin-top:1em}
 .origin .link{margin-top:1.7rem}
@@ -240,7 +242,7 @@ input[value=keeper]+span:before{background:#018853}
 @media(max-width:800px), (max-aspect-ratio: 4/5) and (max-width: 1080px){
   :root{--edge:5.5vw}
   .hero{height:clamp(712px,100svh,1250px);--head:clamp(70px,9svh,100px);--foot:clamp(74px,9.65svh,114px)}
-  .hero:before{background-position:89% 100%;background-size:auto 79%,cover;background-color:#370304}
+  .hero:before{background-image:url(media/pitch-phone.webp);background-position:89% 100%;background-size:auto 79%,cover;background-color:#370304}
   .hero:after{background:linear-gradient(180deg,#200002 0%,#4c0707 19%,#520004b3 36%,transparent 60%,#16000321 81%,#150202e6 100%)}
   .hero .mast{gap:12px}
   nav{display:none}
@@ -329,7 +331,6 @@ input[value=keeper]+span:before{background:#018853}
   :root{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
-.alphas img{aspect-ratio:1}
 .design{aspect-ratio:1}
 .field{contain:layout}
 .aerial{aspect-ratio:1}

@@ -13,7 +13,7 @@
   const poster = surface(1080,1920), art = poster.getContext('2d');
   const sources = {
     home:'shirt-print.webp',away:'shirt-print-away.webp',keeper:'shirt-print-keeper.webp',
-    light:'shirt-print-white.webp', stadium:'pitch.webp', morocco:'morocco.svg', year:'year.svg', star:'star.svg'
+    light:'shirt-print-white.webp', stadium:'pitch.webp', morocco:'morocco.svg?v=111', year:'year.svg?v=111', star:'star.svg'
   };
   const images = {};
   let ready = false, loading = false, requested = false;
@@ -36,13 +36,13 @@
   async function typography() {
     // A fresh face is necessary after a failed FontFace load, even if connectivity returns.
     if (!font || font.status==='error') {
-      font = new FontFace('Najma','url(../assets/najma.woff2)',{weight:'300 700'});
+      font = new FontFace('Najma','url(../assets/najma.woff2?v=111)',{weight:'300 700'});
     }
     document.fonts.add(await font.load());
     if (typeof coverage==='undefined') {
       await new Promise((resolve,reject)=>{
         const resource=document.createElement('script');
-        resource.src='../chars.js';
+        resource.src='../chars.js?v=111';
         resource.onload=resolve;
         resource.onerror=reject;
         document.head.appendChild(resource);
@@ -124,7 +124,7 @@
   function paint({name,num,kit}) {
     ctx.clearRect(0,0,size,size);
     ink.clearRect(0,0,size,size);
-    if (name==='MOROCCO' && kit!=='away') ink.drawImage(images.morocco,390,294,720,157);
+    if (name==='MOROCCO' && kit!=='away') ink.drawImage(images.morocco,390,321,720,102);
     else if (name) letters(name,false,kit==='away');
     if (num) letters(num,true,kit==='away');
     // The second Cycles pass is white flock under the same folds and lights.
@@ -170,7 +170,7 @@
     art.fillStyle=cream;
     art.textAlign='center';
     art.textBaseline='middle';
-    art.drawImage(images.morocco,119,212,842,183);
+    art.drawImage(images.morocco,94,246,892,126.5);
     art.drawImage(images.year,94,416,892,254);
     art.save();
     art.shadowColor='#210000be';
@@ -210,7 +210,7 @@
     const name=player.value.normalize('NFC').trim().replace(/\s+/g,' ').toUpperCase();
     const num=number.value.trim();
     const kit=form.elements.kit.value;
-    const allowed=[...name].every(c=>coverage.has(c) && /[\p{L} .’'’-]/u.test(c));
+    const allowed=[...name].every(c=>coverage.has(c) && !/\p{Script=Arabic}/u.test(c) && /[\p{L} .’'’-]/u.test(c));
     const nameError= !name ? 'Enter a name.' : !allowed || !/\p{L}/u.test(name) ? 'Use Latin or Tifinagh letters supported by Najma 212.' :
       [...name].length>14 ? 'Please use at most 14 letters.' : '';
     const numError=/^[0-9]{1,2}$/.test(num) ? '' : 'Choose a one or two digit number, from 0 to 99.';

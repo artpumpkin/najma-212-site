@@ -44,19 +44,19 @@
   // Keep enough pixels for the CSS scale on the jersey and ticket fan.
   const turnDirectory = () => turn.clientWidth * 1.1 * devicePixelRatio <= 840
     ? 'media/turn/840/' : 'media/turn/';
-  let directory = turnDirectory();
+  let directory; // measured on first use, so start-up does not wait for layout
   window.addEventListener('resize',()=>{
     const next=turnDirectory();
-    if (next===directory) return;
+    if (!directory || next===directory) return;
     directory=next;
     if (view) rotateTo(view);
   });
-  const asset = (key,path) => key==='ticket' ? path+'?fan=2' : path;
   function frameUrl(n, product=index) {
     const item = catalogue[product].key;
-    if (!n) return product ? asset(item,'media/'+item+'.webp') : initialBall;
+    if (!n) return product ? 'media/'+item+'.webp?v=111' : initialBall;
     const i = product ? n : wrap(n,72);
-    return directory+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp?v=hd1';
+    directory ??= turnDirectory();
+    return directory+item+'_'+(i<0?'-'+String(-i).padStart(2,'0'):String(i).padStart(3,'0'))+'.webp?v=111';
   }
   // Bound decoded memory independently of the length of a drag.
   function frame(n, product=index, priority='high') {
@@ -80,25 +80,39 @@
     return entry;
   }
   // Rebuild the short lookahead on each move. Leave a slot for a new target.
-  const inflight = new Set();
-  let wanted=[];
+  const inflight = new Map();
+  let wanted=[], slow=false;
+  // Drop angles the drag has already passed, so the one it stopped on gets the connection.
+  function settle() {
+    for (const [path,entry] of inflight) {
+      if (path===frameUrl(view) || entry.ready) continue;
+      if (frames.get(path)===entry) frames.delete(path);
+      inflight.delete(path);
+      entry.dropped=true;
+      entry.img.src='';
+    }
+  }
   function pump() {
-    while (wanted.length && inflight.size < (wanted[0].path===frameUrl(view) ? 4 : 3)) {
+    while (wanted.length && inflight.size < (slow ? 1 : wanted[0].path===frameUrl(view) ? 4 : 3)) {
       const {n,path,product}=wanted.shift();
       if (inflight.has(path)) continue;
       const entry=frame(n,product,path===frameUrl(view)?'high':'low');
       if (entry.ready) continue;
-      inflight.add(path);
+      inflight.set(path,entry);
+      const started=performance.now();
       entry.loaded.then(()=>{
+        slow=performance.now()-started>700;
         if (product!==index || path!==frameUrl(n)) return;
         // While dragging, allow an intermediate angle only if it advances toward the finger.
         const delta=a=>index ? a-displayed : normalized(a-displayed);
         const progress=delta(n)/delta(view);
         if (n===view || (drag?.moved && progress>0 && progress<1)) show(n,entry);
       },()=>{
-        if (product===index && path===frameUrl(view) && n===view && n) rotateTo(0);
+        // If an angle cannot load, stay on the one already shown.
+        if (!entry.dropped && product===index && path===frameUrl(view) && n===view && n!==displayed) rotateTo(displayed);
       }).finally(()=>{
-        inflight.delete(path);
+        if (inflight.get(path)===entry) inflight.delete(path);
+        if (!drag && !wanted.length && product===index && path===frameUrl(view) && entry.ready) prepare(1);
         pump();
       });
     }
@@ -114,7 +128,9 @@
   function prepare(depth) {
     wanted=[];
     const offsets=[0];
-    if (!conserve) {
+    // Once released, the chosen angle loads alone and its neighbours follow.
+    const alone=!drag && view!==displayed && !frames.get(frameUrl(view))?.ready;
+    if (!conserve && !slow && !alone) {
       for (let i=1;i<=depth;i++) offsets.push(i*direction,-i*direction);
     }
     for (const offset of offsets) {
@@ -135,13 +151,13 @@
     if (conserve || document.hidden || scrollY>innerHeight || location.hash && location.hash!=='#collection') return;
     for (const i of [1,2]) frame(0,i,'low').loaded.catch(()=>{});
   }
-  if (innerWidth<=540) prime();
-  else window.addEventListener('load',prime,{once:true});
+  window.addEventListener('load',prime,{once:true});
   turn.addEventListener('pointerenter',()=>prepare(1));
   function paint() {
     pending=0;
     tip.hidden=!!view;
     reset.hidden=!view;
+    if (slow) settle();
     prepare(drag ? 2 : 1);
   }
   function rotateTo(n) {
@@ -230,6 +246,7 @@
       rotateTo(view+step);
     }
     drag=null;
+    settle();
     rotateTo(view);
   });
   turn.addEventListener('lostpointercapture',() => {if (drag) {drag=null;rotateTo(view);}});
@@ -273,7 +290,7 @@
   film.addEventListener('error',()=>{fallback.hidden=false;});
   function loadFilm() {
     fallback.hidden=true;
-    const src = reel.currentSrc || new URL(innerWidth<=820?'media/matchday-mobile.mp4':'media/matchday.mp4',location.href).href;
+    const src = reel.currentSrc || new URL(innerWidth<=820?'media/matchday-mobile.mp4?v=111':'media/matchday.mp4?v=111',location.href).href;
     if (film.src!==src) film.src=src;
     else if (film.error || film.networkState===3) film.load();
     film.currentTime=0;
@@ -343,7 +360,7 @@
   }
   function retryImage() {
     if (night.complete && !night.naturalWidth) {
-      night.src='media/arena.webp';
+      night.src='media/arena.webp?v=111';
       retryRoof.textContent='Loading…';
     }
   }

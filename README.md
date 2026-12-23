@@ -2,7 +2,7 @@
 
 [Visit najma.lachkar.me](https://najma.lachkar.me/) · [Typeface repository](https://github.com/artpumpkin/najma-212) · [Font files](https://github.com/artpumpkin/najma-212/tree/main/release) · [Specimen PDF](assets/Najma-212.pdf)
 
-Explore the four letter sculptures, try Latin and Tifinagh at different weights, inspect glyphs and watch the short film.
+Explore the four letter sculptures, try Latin, Arabic and Tifinagh at different weights, inspect glyphs and watch the short film.
 
 Najma 212 is [free for personal and commercial use](assets/LICENSE.txt), including logos. The license applies only to the font files.
 
