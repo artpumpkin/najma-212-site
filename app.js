@@ -22,7 +22,7 @@ $('.film').disabled=false;
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>{video.pause();video.currentTime=0};
-const letters=[...'MORC'],tabs=buttons($('#switches'),letters,show);
+const letters=[...'MAROC'],tabs=buttons($('#switches'),letters,show);
 let model=$('#model'),pos=0,visible=0,selection=0,x;
 const sculptures=[model];
 function sculpture(i){
@@ -38,13 +38,13 @@ function sculpture(i){
  }
  return sculptures[i];
 }
-// The other three letters wait until the page itself has loaded.
+// The other letters wait until the page itself has loaded.
 if(!navigator.connection?.saveData) window.addEventListener('load',()=>letters.slice(1).forEach((_,k)=>{
  sculpture(k+1).decode().catch(()=>{});
 }),{once:true});
 async function show(i){
  const request=++selection;
- pos=(i+4)%4;
+ pos=(i+letters.length)%letters.length;
  if(pos===visible) return;
  const img=sculpture(pos),c=letters[pos];
  try { await img.decode(); }
@@ -60,11 +60,11 @@ async function show(i){
  visible=pos;
  tabs.forEach((b,k)=>press(b,k===pos));
  $('#fig').textContent='Fig. 0'+(pos+1)+' · '+c;
- $('#fig').dataset.counter='0'+(pos+1)+' / 04';
+ $('#fig').dataset.counter='0'+(pos+1)+' / 0'+letters.length;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  model.animate([{opacity:.4,transform:'translateY(-1%) scale(.96)'},{opacity:1,transform:'translateY(-3%)'}],{duration:260,easing:'ease-out'})
 }
-$('#fig').dataset.counter='01 / 04';
+$('#fig').dataset.counter='01 / 0'+letters.length;
 press(tabs[0],true);tabs.slice(1).forEach(b=>press(b,false));
 all('.arrows button').forEach((b,i)=>b.onclick=()=>show(pos+2*i-1));
 $('figure').onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}};

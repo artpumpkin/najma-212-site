@@ -107,7 +107,7 @@ textarea{max-height:max(380px,55vh);overflow:auto;overscroll-behavior:contain}
 #grid button:focus-visible{z-index:1}
 @media(hover:hover){#tester button:hover{color:#ff9888}#palette button:hover{transform:scale(1.08)}}
 #tester .proof:focus-within{border-color:currentColor}
-@media(max-width:720px){#switches button{width:clamp(26px,8.2vw,40px)}.arrows button{width:40px;height:40px}.arrows{gap:5px}#fig{font-size:0}#fig:after{content:attr(data-counter);font-size:11px}#switches{position:static;transform:none}}
+@media(max-width:720px){#switches button{width:clamp(26px,8.2vw,40px)}.arrows button{width:40px;height:40px}.arrows{gap:5px}}
 .repos{display:flex;flex-wrap:wrap;gap:12px 24px}@media(max-width:720px){footer{height:auto;display:grid;grid-template-columns:1fr auto;gap:22px;padding-block:30px;font-size:14px}.repos{grid-column:1/-1;justify-content:space-between}}
 
 .matchday{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);padding:10px 12px;min-height:44px;background:#a81120;color:#fff5df;font-size:clamp(13px,3.65vw,15px);line-height:1.3}
@@ -115,3 +115,4 @@ textarea{max-height:max(380px,55vh);overflow:auto;overscroll-behavior:contain}
 .matchday:hover,.matchday:focus-visible{background:#004433;color:#fff5df}
 .matchday:focus-visible{outline-offset:-4px;outline-color:currentColor}
 @media(min-width:721px) and (max-width:1000px){footer{height:auto;flex-wrap:wrap;gap:16px 24px;padding-block:28px}.repos{width:100%}}
+@media(max-width:900px){#fig{font-size:0}#fig:after{content:attr(data-counter);font-size:11px}#switches{position:static;transform:none}}
