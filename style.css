@@ -1,4 +1,4 @@
-@font-face{font-family:Najma;src:url(assets/najma.woff2?v=120);font-weight:300 700;font-display:swap}
+@font-face{font-family:Najma;src:url(assets/najma.woff2?v=121);font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
 :root{--paper:#f8f7f2;--ink:#161613;--red:#ce2a18;--line:#16161338;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px 'Helvetica Neue',Arial,sans-serif}

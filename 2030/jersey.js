@@ -36,7 +36,7 @@
   async function typography() {
     // A fresh face is necessary after a failed FontFace load, even if connectivity returns.
     if (!font || font.status==='error') {
-      font = new FontFace('Najma','url(../assets/najma.woff2?v=120)',{weight:'300 700'});
+      font = new FontFace('Najma','url(../assets/najma.woff2?v=121)',{weight:'300 700'});
     }
     document.fonts.add(await font.load());
     if (typeof coverage==='undefined') {
