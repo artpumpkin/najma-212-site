@@ -97,7 +97,7 @@ ranges.forEach(r=>r.oninput=update);box.oninput=update;
 box.addEventListener('focus',()=>{if(all('.samples button').some(b=>b.textContent===box.value))requestAnimationFrame(()=>box.select())});
 all('.samples button').forEach(b=>b.onclick=()=>sample(b.textContent));
 reset();document.fonts.ready.then(update);window.addEventListener('resize',update);
-const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ',groups=[[...alphabet],[...alphabet.toLowerCase()],[...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'],[...'ًٌٍَُِّْٰٕٖٓٔٗ'].map(m=>'◌'+m),'ⴰ ⴱ ⴳ ⴳⵯ ⴷ ⴹ ⴻ ⴼ ⴽ ⴽⵯ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ'.split(' '),[...'0123456789'],[...'.,:;!?&@#%*+−×÷=√∞∑∏∫∂∆Ωπ№€$£¥₿₹₺₽←↑→↓↔↕★☆✦۞✓✕♥■□▲▼▶◀◊']];
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ',groups=[[...alphabet],[...alphabet.toLowerCase()],[...'ẢẠẤẦẨẪẬẮẰẲẴẶẺẸẼẾỀỂỄỆỈỊĨỎỌỐỒỔỖỘƠỚỜỞỠỢỦỤŨƯỨỪỬỮỰỶỴỲỸĐảạấầẩẫậắằẳẵặẻẹẽếềểễệỉịĩỏọốồổỗộơớờởỡợủụũưứừửữựỷỵỳỹđ'],'Ɓ ɓ Ɗ ɗ Ƙ ƙ Ƴ ƴ Ɲ ɲ Ɔ ɔ Ɛ ɛ Ŋ ŋ Ẹ ẹ Ọ ọ Ṣ ṣ Ǹ ǹ ʼ Ẹ̀ ẹ̀ Ẹ́ ẹ́ Ọ̀ ọ̀ Ọ́ ọ́ Ɛ̀ ɛ̀ Ɔ́ ɔ́'.split(' '),[...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'],[...'ًٌٍَُِّْٰٕٖٓٔٗ'].map(m=>'◌'+m),[...'ٹڈڑںھہۂۃےۓپچژکگی۰۱۲۳۴۵۶۷۸۹۔'],[...'ڠݢڤۏڽچٴ'],'ⴰ ⴱ ⴳ ⴳⵯ ⴷ ⴹ ⴻ ⴼ ⴽ ⴽⵯ ⵀ ⵃ ⵄ ⵅ ⵇ ⵉ ⵊ ⵍ ⵎ ⵏ ⵓ ⵔ ⵕ ⵖ ⵙ ⵚ ⵛ ⵜ ⵟ ⵡ ⵢ ⵣ ⵥ'.split(' '),[...'0123456789'],[...'.,:;!?&@#%*+−×÷=√∞∑∏∫∂∆Ωπ№€$£¥₿₹₺₽₦₵₫←↑→↓↔↕★☆✦۞✓✕♥■□▲▼▶◀◊']];
 const sets=all('#sets button'),big=$('#big'),copy=$('#copy');
 function group(i){
  sets.forEach((b,j)=>press(b,i===j));

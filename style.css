@@ -1,4 +1,4 @@
-@font-face{font-family:Najma;src:url(assets/najma.woff2?v=111);font-weight:300 700;font-display:swap}
+@font-face{font-family:Najma;src:url(assets/najma.woff2?v=120);font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
 :root{--paper:#f8f7f2;--ink:#161613;--red:#ce2a18;--line:#16161338;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px 'Helvetica Neue',Arial,sans-serif}
@@ -116,3 +116,8 @@ textarea{max-height:max(380px,55vh);overflow:auto;overscroll-behavior:contain}
 .matchday:focus-visible{outline-offset:-4px;outline-color:currentColor}
 @media(min-width:721px) and (max-width:1000px){footer{height:auto;flex-wrap:wrap;gap:16px 24px;padding-block:28px}.repos{width:100%}}
 @media(max-width:900px){#fig{font-size:0}#fig:after{content:attr(data-counter);font-size:11px}#switches{position:static;transform:none}}
+/* Version 1.2 adds more glyph sets and samples than one line can hold. */
+.samples button{white-space:nowrap}
+@media(max-width:1500px){#glyphs>.row{display:block}#sets{margin-top:16px;flex-wrap:wrap;gap:0 24px}}
+@media(max-width:720px){#sets{gap:0 20px}.samples,.samples>div{flex-wrap:wrap}.samples>div{gap:4px 20px}.samples small{max-width:none;width:100%;text-align:left}}
+@media(min-width:721px){.detail{align-self:start;position:sticky;top:24px}}

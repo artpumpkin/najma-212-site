@@ -36,13 +36,13 @@
   async function typography() {
     // A fresh face is necessary after a failed FontFace load, even if connectivity returns.
     if (!font || font.status==='error') {
-      font = new FontFace('Najma','url(../assets/najma.woff2?v=111)',{weight:'300 700'});
+      font = new FontFace('Najma','url(../assets/najma.woff2?v=120)',{weight:'300 700'});
     }
     document.fonts.add(await font.load());
     if (typeof coverage==='undefined') {
       await new Promise((resolve,reject)=>{
         const resource=document.createElement('script');
-        resource.src='../chars.js?v=111';
+        resource.src='../chars.js?v=120';
         resource.onload=resolve;
         resource.onerror=reject;
         document.head.appendChild(resource);
